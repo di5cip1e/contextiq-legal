@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://di5cip1e.github.io/contextiq-legal/sitemap.xml

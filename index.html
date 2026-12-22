@@ -3,8 +3,49 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ContextIQ — The Quiet Part Out Loud</title>
+<title>ContextIQ — Chat Analyzer: Read Any Conversation Closely, With Receipts</title>
 <meta name="description" content="ContextIQ analyzes the text and screenshots you choose to share: tone shifts, reciprocity, and communication patterns — with an honest limits box. Not a lie detector.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ContextIQ">
+<meta property="og:title" content="ContextIQ — Read Any Conversation Closely, With Receipts">
+<meta property="og:description" content="Mixed signals, red flags, the spiral — ContextIQ reads the chats you can’t stop re-reading and maps tone shifts, reciprocity, and patterns with the exact lines behind every finding.">
+<meta property="og:url" content="https://contextiq.pro/">
+<meta property="og:image" content="https://di5cip1e.github.io/contextiq-legal/assets/app-icon-512.png">
+<meta property="og:image:alt" content="ContextIQ app icon">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ContextIQ — Read Any Conversation Closely, With Receipts">
+<meta name="twitter:description" content="Mixed signals, red flags, the spiral — ContextIQ reads the chats you can’t stop re-reading and maps tone shifts, reciprocity, and patterns with the exact lines behind every finding.">
+<meta name="twitter:image" content="https://di5cip1e.github.io/contextiq-legal/assets/app-icon-512.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "Avant Garde Institute LLC",
+      "url": "https://contextiq.pro/",
+      "logo": "https://di5cip1e.github.io/contextiq-legal/assets/app-icon-512.png",
+      "email": "admin@contextiq.pro",
+      "address": { "@type": "PostalAddress", "addressLocality": "Poplar Bluff", "addressRegion": "MO", "addressCountry": "US" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "ContextIQ",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Android",
+      "url": "https://contextiq.pro/",
+      "description": "ContextIQ reads the chats you can\u2019t stop re-reading \u2014 pasted text, exports, or screenshots scanned on your device \u2014 and maps tone shifts, reciprocity, and patterns with the exact lines behind every finding. Not a lie detector.",
+      "publisher": { "@type": "Organization", "name": "Avant Garde Institute LLC" },
+      "offers": [
+        { "@type": "Offer", "name": "Intro Credits", "price": "4.99", "priceCurrency": "USD" },
+        { "@type": "Offer", "name": "Lite", "price": "9.99", "priceCurrency": "USD" },
+        { "@type": "Offer", "name": "Coaching", "price": "16.99", "priceCurrency": "USD" },
+        { "@type": "Offer", "name": "Full", "price": "21.99", "priceCurrency": "USD" }
+      ]
+    }
+  ]
+}
+</script>
 <style>
   :root {
     --bg-canvas: #0E091E;
@@ -186,6 +227,7 @@
       <a href="#features">Features</a>
       <a href="#pricing">Pricing</a>
       <a href="#limits">Honest limits</a>
+      <a href="#faq">FAQ</a>
       <a href="#privacy">Privacy</a>
     </nav>
   </div>
@@ -195,17 +237,29 @@
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <p class="eyebrow">Communication analysis · Android</p>
-      <h1><span style="font-size:0.75em;">The quiet part</span> <span class="cyan" style="font-weight:900; font-size:1.08em;">out loud</span>.</h1>
-      <p class="subhead">ContextIQ reviews the conversations you choose to share — pasted text, chat exports, or screenshots scanned on your device — and maps tone shifts, reciprocity, and patterns across the thread.</p>
+      <p class="eyebrow">Chat analyzer · Communication analysis · Android</p>
+      <h1>Read any conversation closely, <span class="cyan" style="font-weight:900; font-size:1.08em;">with receipts.</span></h1>
+      <p class="subhead">ContextIQ reads the chats you can’t stop re-reading — pasted text, exports, or screenshots scanned on your device — and maps tone shifts, reciprocity, and patterns with the exact lines behind every finding.</p>
+      <p class="limits-note" style="margin:0 0 14px;">The quiet part out loud.</p>
       <div class="cta-row">
         <span class="btn-primary disabled" aria-disabled="true">Get it on Google Play — coming soon</span>
         <a class="btn-ghost" href="#how">See how it works</a>
       </div>
+      <p class="limits-note" style="margin:14px 0 0;">Stuck re-reading the same thread at 1am, decoding mixed signals on your own?</p>
+      <form id="waitlist-form" style="margin-top:20px; max-width:26rem;">
+        <label for="waitlist-email" style="display:block; font-size:0.9rem; color:var(--text-muted); margin-bottom:8px;">Get the first read free — join the launch list</label>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <input id="waitlist-email" type="email" required placeholder="you@example.com" autocomplete="email"
+            style="flex:1 1 220px; background:var(--bg-surface); border:1px solid var(--border-subtle); border-radius:10px; padding:12px 14px; color:var(--text-primary); font-size:1rem;">
+          <button type="submit" class="btn-primary" style="border:none; cursor:pointer; font-family:var(--font-body);">Join the launch list</button>
+        </div>
+        <p id="waitlist-note" style="font-size:0.88rem; color:var(--text-muted); margin:10px 0 0;" role="status" aria-live="polite"></p>
+      </form>
+      <p class="limits-note" style="margin:12px 0 0;">Start with a $4.99 pack of 25 credits — never expire. One full first read before you ever subscribe.</p>
       <p class="limits-note"><strong>Not a lie detector.</strong> ContextIQ produces estimates from AI models. They can be wrong, and they are not proof of what anyone intended, felt, or did.</p>
     </div>
     <div class="hero-art">
-      <img src="assets/detective-touch.jpg" alt="The ContextIQ detective touching a glowing holographic message bubble" width="1280" height="1280">
+      <img src="assets/detective-touch.jpg" srcset="assets/detective-touch-640.jpg 640w, assets/detective-touch-800.jpg 800w, assets/detective-touch.jpg 1280w" sizes="(max-width: 900px) 100vw, 480px" alt="The ContextIQ detective touching a glowing holographic message bubble" width="1280" height="1280">
     </div>
   </div>
 </section>
@@ -239,7 +293,7 @@
 <!-- BANNER -->
 <section class="block" style="padding-top:0; border-top:none;">
   <div class="wrap banner-art">
-    <img src="assets/detective-scan-banner.jpg" alt="The ContextIQ detective scanning floating chat bubbles with a cyan beam" width="1280" height="625">
+    <img src="assets/detective-scan-banner.jpg" srcset="assets/detective-scan-banner-640.jpg 640w, assets/detective-scan-banner-800.jpg 800w, assets/detective-scan-banner.jpg 1280w" sizes="(max-width: 900px) 100vw, 1120px" alt="The ContextIQ detective scanning floating chat bubbles with a cyan beam" width="1280" height="625">
     <p class="banner-caption">Every message gets its turn under the lens — findings cite the thread they came from.</p>
   </div>
 </section>
@@ -247,8 +301,8 @@
 <!-- FEATURES -->
 <section class="block" id="features" style="padding-top:0;">
   <div class="wrap">
-    <h2 class="section-title">Built for reading threads closely</h2>
-    <p class="section-lede">Pasted text, exports, and screenshots all land in the same place: a confirmed transcript, a structured readout, and receipts that point back to the source messages.</p>
+    <h2 class="section-title">Mixed signals, red flags, and the spiral — read closely</h2>
+    <p class="section-lede">Pasted text, exports, and screenshots all land in the same place: a confirmed transcript, a structured readout, and receipts that point back to the source messages. Calm instead of the spiral — and a clear next move.</p>
     <div class="feature-grid">
       <div class="feature-card">
         <span class="glyph" aria-hidden="true">⌁</span>
@@ -276,6 +330,11 @@
         <p>Power-dynamics and profile analysis across saved threads, so patterns compound instead of resetting every run (Full plan).</p>
       </div>
       <div class="feature-card">
+        <span class="glyph" aria-hidden="true">◉</span>
+        <h3>Honesty likelihood</h3>
+        <p>A structured read of how consistent the thread is with what’s being said — explicitly not a lie detector, and always citing the exact messages (“Are they lying?”).</p>
+      </div>
+      <div class="feature-card">
         <span class="glyph" aria-hidden="true">⛉</span>
         <h3>Private by design</h3>
         <p>Redact phone numbers, emails, and names before upload; blur screenshot headers; confirmed text replaces raw images when you choose. See Privacy for details.</p>
@@ -291,11 +350,11 @@
     <p class="section-lede">The detective's work, in miniature: every bubble touched, every exchange examined.</p>
     <div class="gallery-grid">
       <figure>
-        <img src="assets/detective-magnify.jpg" alt="The ContextIQ detective examining a holographic message bubble with a magnifying glass" width="1280" height="1280">
+        <img src="assets/detective-magnify.jpg" srcset="assets/detective-magnify-640.jpg 640w, assets/detective-magnify-800.jpg 800w, assets/detective-magnify.jpg 1280w" sizes="(max-width: 900px) 100vw, 540px" alt="The ContextIQ detective examining a holographic message bubble with a magnifying glass" width="1280" height="1280">
         <figcaption>Close reading, message by message.</figcaption>
       </figure>
       <figure>
-        <img src="assets/detective-magnify-wide.jpg" alt="The ContextIQ detective with a magnifying glass raised, wide-eyed over a holographic message bubble" width="1280" height="1280">
+        <img src="assets/detective-magnify-wide.jpg" srcset="assets/detective-magnify-wide-640.jpg 640w, assets/detective-magnify-wide-800.jpg 800w, assets/detective-magnify-wide.jpg 1280w" sizes="(max-width: 900px) 100vw, 540px" alt="The ContextIQ detective with a magnifying glass raised, wide-eyed over a holographic message bubble" width="1280" height="1280">
         <figcaption>When a thread surprises you, the receipts show where.</figcaption>
       </figure>
     </div>
@@ -306,7 +365,7 @@
 <section class="block" id="pricing">
   <div class="wrap">
     <h2 class="section-title">Pricing</h2>
-    <p class="section-lede">Credits are spent per analysis run and shown before you send anything. Monthly plans renew monthly; intro credits never expire.</p>
+    <p class="section-lede">Credits are spent per analysis run and shown before you send anything. Monthly plans renew monthly; intro credits never expire. Start with a $4.99 pack of 25 credits, never expire — one full first read before you ever subscribe.</p>
     <div class="pricing-grid">
       <div class="tier">
         <p class="badge">One-time</p>
@@ -375,6 +434,19 @@
   </div>
 </section>
 
+<!-- WHY I BUILT THIS (founder block — name/photo/link pending; see TODO comment) -->
+<section class="block" id="founder" style="padding-top:0;">
+  <div class="wrap">
+    <h2 class="section-title">Why I built this</h2>
+    <div class="limits-box">
+      <!-- TODO(owner): replace with founder name, real photo, LinkedIn/X link, and 3 sentences of "why I built this" in the limits-box voice. Audit D3.3. No placeholder person is published. -->
+      <p><strong>Built by Avant Garde Institute LLC, Poplar Bluff, Missouri.</strong> ContextIQ started from a simple frustration: the same thread, re-read for the tenth time at 1am, still doesn’t tell you where you stand. So we built a tool that reads the whole thread once, carefully, and shows its work — every finding tied to the exact messages behind it.</p>
+      <p>Questions, corrections, or a thread you want read closely: <a href="mailto:admin@contextiq.pro">admin@contextiq.pro</a>. A human reads that inbox.</p>
+      <p style="color:var(--text-muted); font-size:0.9rem;">For one person reading one personal thread — not for teams, enterprises, or professional analysis.</p>
+    </div>
+  </div>
+</section>
+
 <!-- HONEST LIMITS -->
 <section class="block" id="limits">
   <div class="wrap">
@@ -383,6 +455,44 @@
       <p><strong>ContextIQ is not a lie detector.</strong> It produces communication analysis, profiles, and coaching suggestions based on the text and screenshots you choose to share. These are estimates generated by AI models. They can be wrong and are not proof of what anyone intended, felt, or did.</p>
       <p><strong>Other people's information.</strong> Analyses describe third people who did not agree to this. Use them for your own understanding and decisions, and do not use them to harass, threaten, or expose anyone.</p>
       <p><strong>Child safety.</strong> ContextIQ is for adults. Do not use it with content involving minors. See our <a href="https://di5cip1e.github.io/contextiq-csae/">child safety standards</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ (audit D5.3/D5.5: comparison + quotable answers; same claims as landing) -->
+<section class="block" id="faq" style="padding-top:0;">
+  <div class="wrap">
+    <h2 class="section-title">Already asked ChatGPT? Why use this?</h2>
+    <p class="section-lede">A general AI paste gives you a summary of what you typed. ContextIQ gives you a structured readout of the whole thread — both sides, message by message — with the exact lines behind every finding.</p>
+    <div class="limits-box" style="margin-bottom:18px;">
+      <p><strong>The paste-into-ChatGPT way:</strong> you copy chunks, lose timestamps and who-said-what, get one blended take, and re-prompt for every follow-up. Nothing is cited, nothing is saved as a thread, and the model never sees the screenshots.</p>
+      <p><strong>The ContextIQ way:</strong> paste, import an export, or scan screenshots on-device and confirm the transcript yourself. You get dual-profile readouts, evidence receipts with message numbers and screenshot crops, redaction before upload, and a saved thread you can step through later.</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <h3>Is ContextIQ a lie detector?</h3>
+        <p>No. ContextIQ is not a lie detector. It produces communication analysis and coaching suggestions — estimates from AI models that can be wrong. The honesty-likelihood feature reads how consistent a thread is with what’s being said; it never claims to know whether someone is lying.</p>
+      </div>
+      <div class="feature-card">
+        <h3>What does it cost to try?</h3>
+        <p>Start with the $4.99 Intro Credits pack (25 credits, never expire) — one full first read before you ever subscribe. Lite is $9.99/mo (200 credits), Coaching $16.99/mo (350, with AI Coach), Full $21.99/mo (500, with personality dynamics).</p>
+      </div>
+      <div class="feature-card">
+        <h3>What happens to my messages?</h3>
+        <p>You choose what to share: pasted text, exports, or screenshots confirmed on-device first. Redact phone numbers, emails, and names before upload, blur screenshot headers, or send confirmed text instead of raw images. See the <a href="privacy.html">Privacy Policy</a> for the full list, including the OpenRouter processor.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Who is this for?</h3>
+        <p>One person reading one personal thread closely — mixed signals, red flags, the spiral of re-reading. Not for teams, enterprises, or professional analysis.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Can I correct the scan?</h3>
+        <p>Yes. On-device OCR preview shows every detected line with its side and timestamp before anything uploads. Fix mistakes, merge overlapping captures, then confirm — only confirmed text is sent.</p>
+      </div>
+      <div class="feature-card">
+        <h3>When does it launch?</h3>
+        <p>ContextIQ is in pre-launch. Join the launch list above and we’ll email you when it opens on Google Play. No spam — one email at launch, unsubscribe anytime inside the app.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -412,6 +522,8 @@
         <li><a href="#features">Features</a></li>
         <li><a href="#pricing">Pricing</a></li>
         <li><a href="#limits">Honest limits</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="changelog.html">Changelog</a></li>
       </ul>
     </div>
   </div>
@@ -421,6 +533,37 @@
     <span>Built for close readers.</span>
   </div>
 </footer>
+
+<script>
+(function () {
+  var form = document.getElementById('waitlist-form');
+  var input = document.getElementById('waitlist-email');
+  var note = document.getElementById('waitlist-note');
+  if (!form || !input || !note) return;
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var email = (input.value || '').trim();
+    if (!email) { note.textContent = 'Enter an email address to join the launch list.'; return; }
+    note.textContent = 'Joining…';
+    fetch('https://contextiq.pro/api/waitlist', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email })
+    }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        if (res.ok) {
+          note.textContent = 'You’re on the launch list. We’ll email you when ContextIQ opens on Google Play.';
+          input.value = '';
+        } else {
+          note.textContent = (res.j && res.j.error) ? res.j.error : 'Could not join right now. Try again in a moment, or email admin@contextiq.pro.';
+        }
+      })
+      .catch(function () {
+        note.textContent = 'Could not reach the signup server. Try again in a moment, or email admin@contextiq.pro.';
+      });
+  });
+})();
+</script>
 
 </body>
 </html>
