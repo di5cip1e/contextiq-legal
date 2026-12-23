@@ -238,22 +238,23 @@
   <div class="wrap hero-grid">
     <div>
       <p class="eyebrow">Chat analyzer · Communication analysis · Android</p>
-      <h1>Context<span class="cyan">iQ</span> reads the <span style="font-size:0.85em; color:var(--text-primary);">quiet part</span> <span class="cyan" style="font-weight:900; font-size:1.08em;">out loud</span><br><span style="font-size:0.55em;">in every message — using proven, peer-reviewed psychological principles.</span></h1>
-      <p class="subhead">ContextIQ reads the chats you can’t stop re-reading — pasted text, exports, or screenshots scanned on your device — and maps tone shifts, reciprocity, and patterns with the exact lines behind every finding.</p>
-      <div class="cta-row">
-        <span class="btn-primary disabled" aria-disabled="true">Get it on Google Play — coming soon</span>
-        <a class="btn-ghost" href="#how">See how it works</a>
-      </div>
+      <h1>Context<span class="cyan">iQ</span> reads the chats you can’t stop re-reading — <span style="font-size:0.85em; color:var(--text-primary);">the quiet part,</span> <span class="cyan" style="font-weight:900; font-size:1.08em;">out loud.</span></h1>
+      <p class="subhead">In every message — using proven, peer-reviewed psychological principles. ContextIQ maps tone shifts, reciprocity, and patterns in the text and screenshots you choose to share, with the exact lines behind every finding.</p>
       <p class="limits-note" style="margin:14px 0 0;">Stuck re-reading the same thread at 1am, decoding mixed signals on your own?</p>
       <form id="waitlist-form" style="margin-top:20px; max-width:26rem;">
         <label for="waitlist-email" style="display:block; font-size:0.9rem; color:var(--text-muted); margin-bottom:8px;">Get the first read free — join the launch list</label>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
           <input id="waitlist-email" type="email" required placeholder="you@example.com" autocomplete="email"
             style="flex:1 1 220px; background:var(--bg-surface); border:1px solid var(--border-subtle); border-radius:10px; padding:12px 14px; color:var(--text-primary); font-size:1rem;">
-          <button type="submit" class="btn-primary" style="border:none; cursor:pointer; font-family:var(--font-body);">Join the launch list</button>
+          <button type="submit" class="btn-primary" style="border:none; cursor:pointer; font-family:var(--font-body);">Get the first read free</button>
         </div>
         <p id="waitlist-note" style="font-size:0.88rem; color:var(--text-muted); margin:10px 0 0;" role="status" aria-live="polite"></p>
       </form>
+      <p class="limits-note" style="margin:12px 0 0;"><span id="waitlist-count"></span></p>
+      <div class="cta-row" style="margin-top:14px;">
+        <span class="btn-primary disabled" aria-disabled="true" style="font-size:0.88rem; padding:9px 16px;">Get it on Google Play — coming soon</span>
+        <a class="btn-ghost" href="#how" style="font-size:0.92rem; padding:9px 16px;">See how it works</a>
+      </div>
       <p class="limits-note" style="margin:12px 0 0;">Start with a $4.99 pack of 25 credits — never expire. One full first read before you ever subscribe.</p>
       <p class="limits-note"><strong>Not a lie detector.</strong> ContextIQ produces estimates from AI models.</p>
     </div>
@@ -438,10 +439,9 @@
   <div class="wrap">
     <h2 class="section-title">Why I built this</h2>
     <div class="limits-box">
-      <!-- TODO(owner): replace with founder name, real photo, LinkedIn/X link, and 3 sentences of "why I built this" in the limits-box voice. Audit D3.3. No placeholder person is published. -->
-      <p><strong>Built by Avant Garde Institute LLC, Poplar Bluff, Missouri.</strong> ContextIQ started from a simple frustration: the same thread, re-read for the tenth time at 1am, still doesn’t tell you where you stand. So we built a tool that reads the whole thread once, carefully, and shows its work — every finding tied to the exact messages behind it.</p>
-      <p>Questions, corrections, or a thread you want read closely: <a href="mailto:admin@contextiq.pro">admin@contextiq.pro</a>. A human reads that inbox.</p>
-      <p style="color:var(--text-muted); font-size:0.9rem;">For one person reading one personal thread.</p>
+      <p><strong>Derek Brooks, founder — Avant Garde Institute LLC, Poplar Bluff, Missouri.</strong> ContextIQ started from a simple frustration: the same thread, re-read for the tenth time at 1am, still doesn’t tell you where you stand. So I built a tool that reads the whole thread once, carefully, and shows its work — every finding tied to the exact messages behind it.</p>
+      <p>Questions, corrections, or a thread you want read closely: <a href="mailto:admin@contextiq.pro">admin@contextiq.pro</a>. A human reads that inbox — me.</p>
+      <p style="color:var(--text-muted); font-size:0.9rem;">For one person reading one personal thread. <!-- TODO(owner): add headshot + LinkedIn/X link here (audit D3.3). Photo/link must be yours to publish. --></p>
     </div>
   </div>
 </section>
@@ -538,7 +538,20 @@
   var form = document.getElementById('waitlist-form');
   var input = document.getElementById('waitlist-email');
   var note = document.getElementById('waitlist-note');
+  var counter = document.getElementById('waitlist-count');
   if (!form || !input || !note) return;
+  function refreshCount() {
+    if (!counter) return;
+    fetch('https://contextiq.pro/api/waitlist/count')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (j && typeof j.count === 'number' && j.count > 0) {
+          counter.textContent = j.count + (j.count === 1 ? ' person on the launch list.' : ' people on the launch list.');
+        } else { counter.textContent = ''; }
+      })
+      .catch(function () { counter.textContent = ''; });
+  }
+  refreshCount();
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
     var email = (input.value || '').trim();
@@ -553,6 +566,7 @@
         if (res.ok) {
           note.textContent = 'You’re on the launch list. We’ll email you when ContextIQ opens on Google Play.';
           input.value = '';
+          refreshCount();
         } else {
           note.textContent = (res.j && res.j.error) ? res.j.error : 'Could not join right now. Try again in a moment, or email admin@contextiq.pro.';
         }
