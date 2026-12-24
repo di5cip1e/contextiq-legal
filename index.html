@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ContextIQ — Chat Analyzer: The Quiet Part Out Loud</title>
+<script type="module">
+    import { analytics } from 'https://esm.sh/@heycatch/sdk@0.8.6';
+    analytics.init({
+      projectKey: 'hck_pk_mEobgm9PkJNicAHFSjUd8iJ4VfR5aCIO',
+      install: { framework: 'web', agent: 'other' },
+      site: 'landing',
+      requestBatching: false,
+    });
+  </script>
 <meta name="description" content="ContextIQ reads the chats you can’t stop re-reading — tone shifts, reciprocity, and patterns with receipts. Not a lie detector.">
 <link rel="canonical" href="https://contextiq.pro/">
 <meta property="og:type" content="website">
